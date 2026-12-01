@@ -10,7 +10,7 @@ LEWNIS is a small, battery-powered **potentiostat**: a circuit that holds an ele
 
 The board is a 60 × 40 mm, 2-layer PCB built around an **ESP32-C3** (RISC-V, Wi-Fi + Bluetooth LE), with a three-electrode analog front end, a 16-bit ADC, and USB-C charging for a single-cell Li-ion battery.
 
-**Senior design project, 2026.**
+**Senior design project, 2026.** I designed the potentiostat hardware: the schematic, the PCB layout and the circuit simulations ([my role](#my-role)).
 
 ---
 
@@ -208,6 +208,8 @@ This is a research prototype, **not a medical device**, and it has not been test
 ```
 
 ## My role
+
+The potentiostat hardware in this repository is my work:
 
 - Schematic capture and component selection in EasyEDA Pro
 - Full PCB placement and routing, design-rule setup, DRC and 3D review
