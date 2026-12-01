@@ -1,7 +1,7 @@
 # LEWNIS v1: Wearable Sweat-Lactate Potentiostat
 
 > [!NOTE]
-> **🚧 Work in progress: first prototype arriving December 4, 2026.**
+> **Work in progress: first prototype arriving December 4, 2026.**
 > Design, layout and circuit simulation are complete, and the boards have been ordered from JLCPCB. Bring-up and bench-test results will be posted here as they come in.
 
 ![3D render of the LEWNIS v1 board](images/board-3d.png)
@@ -33,7 +33,7 @@ The board is a 60 × 40 mm, 2-layer PCB built around an **ESP32-C3** (RISC-V, Wi
 | Cell bias | Set in firmware through a 12-bit DAC; working electrode fixed at 1.65 V |
 | Current range | ±17.9 µA default (R<sub>f</sub> = 90.9 kΩ); up to ±90 µA with one resistor swap |
 | Current resolution | 0.69 nA per step at ±2.048 V ADC range; 0.09 nA at ±0.256 V |
-| Front-end bandwidth | 175 Hz (−3 dB) |
+| Front-end bandwidth | 175 Hz (-3 dB) |
 | ADC | ADS1115, 16-bit, differential, I²C with data-ready interrupt |
 | Power | USB-C (5 V) or single-cell Li-ion; MCP73831 charger (100 mA); AP2112K 3.3 V LDO |
 | Test access | 10 test points (all key analog nodes, UART, ground) |
@@ -92,7 +92,7 @@ One sheet in EasyEDA Pro, organised into seven blocks: USB-C and battery input, 
    $$V_{OUT} = V_{MID} - I_{cell} \cdot R_f, \qquad R_f = 100\,\text{k}\Omega \parallel 1\,\text{M}\Omega = 90.9\,\text{k}\Omega$$
 
    A 10 nF capacitor across R<sub>f</sub> sets the bandwidth to 1 / (2π · 90.9 kΩ · 10 nF) ≈ 175 Hz, which filters noise while staying far faster than lactate changes.
-4. **Differential readout.** The ADC measures V<sub>OUT</sub> − V<sub>MID</sub>, each through an identical 1 kΩ / 100 nF filter, so any drift or noise on the 1.65 V reference cancels out.
+4. **Differential readout.** The ADC measures V<sub>OUT</sub> - V<sub>MID</sub>, each through an identical 1 kΩ / 100 nF filter, so any drift or noise on the 1.65 V reference cancels out.
 
 With the expected sensor sensitivity (about 5 µA per mM of lactate), typical currents are a few microamps, which sits comfortably inside the ±17.9 µA range.
 
@@ -124,12 +124,12 @@ The analog front end was rebuilt by hand in LTspice, with each MCP6002 modelled 
 | --- | --- | --- |
 | 1. DC operating point | Bias voltages with a 1 µA test current | RE = 1.750 V, WE = 1.650 V, V<sub>OUT</sub> = 1.559 V, matching the hand calculation ✅ |
 | 2. DC sweep | Usable measurement range | Linear over ±17.9 µA; the ADC input spans ±1.625 V, so the ADC uses its ±2.048 V range ✅ |
-| 3. AC sweep | Bandwidth and loop stability | −3 dB at 174.98 Hz (calculated 175 Hz); control loop holds RE flat to ~100 kHz with no peaking ✅ |
+| 3. AC sweep | Bandwidth and loop stability | -3 dB at 174.98 Hz (calculated 175 Hz); control loop holds RE flat to ~100 kHz with no peaking ✅ |
 | 4. Transient step | Stability with a realistic sensor model | Clean 300 mV step with no ringing; settles to 3.99 µA by 27 ms; matched an independent Python model within 1% ✅ |
 
-![AC sweep with the cursor at the −3 dB point](images/sim-bandwidth.png)
+![AC sweep with the cursor at the -3 dB point](images/sim-bandwidth.png)
 
-*Test 3: the cursor on V(vout_tia) reads 174.98 Hz at −3.84 dB (the 100 kΩ test cell sets a −0.83 dB baseline).*
+*Test 3: the cursor on V(vout_tia) reads 174.98 Hz at -3.84 dB (the 100 kΩ test cell sets a -0.83 dB baseline).*
 
 <p align="center">
   <img src="images/sim-dc-range.png" alt="DC sweep" width="41%">
@@ -213,8 +213,9 @@ This is a research prototype, **not a medical device**, and it has not been test
 - Full PCB placement and routing, design-rule setup, DRC and 3D review
 - LTspice model of the analog front end, built from scratch and fitted to datasheets
 - BOM preparation and JLCPCB ordering
+- Set up for Lab Testing and Electrochemistry Research
 
 ---
 
 © 2026 gacorica88 and the LEWNIS team. All rights reserved.
-This repository is public for portfolio and review purposes only. No license is granted to copy, modify, manufacture or distribute the design. Fabrication files are available to reviewers on request.
+This repository is public for portfolio and review purposes only. No license is granted to copy, modify, manufacture, or distribute the design. Fabrication files are available to reviewers on request.
